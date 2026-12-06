@@ -91,10 +91,10 @@ class GateScanner : BaseDurationAbility() {
         if (secondsSinceLastCheck > usableCheckInterval) {
             val startUsableCheck = System.nanoTime()
             checkForGates()
+            systemsWithMarkets.clear() // don't keep LocationAPIs (and thus avoid leaking the whole sector) across save loads
             secondsSinceLastCheck = 0f
             val endUsableCheck = System.nanoTime() - startUsableCheck
             if (secondsSinceLastReport > usableCheckReportInterval) {
-                systemsWithMarkets.clear()
                 log.info("CheckForGates took ${endUsableCheck / 10.0.pow(9.0)} seconds " +
                         "(${endUsableCheck / 10.0.pow(6.0)} milliseconds or " +
                         "$endUsableCheck nanoseconds) to complete.")
